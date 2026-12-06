@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="hu">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Los Santos Eseménynaptár</title>
+    <link rel="stylesheet" href="style.css?v=15">
+</head>
+<body>
+    <div id="app" class="app" aria-hidden="true">
+        <main id="calendarPanel" class="panel" data-view="events" data-theme="hub" role="dialog" aria-modal="true" aria-labelledby="eventPickerTitle">
+            <header class="masthead">
+                <div class="brand">
+                    <div class="brand-mark" aria-hidden="true">RRP</div>
+                    <div>
+                        <p class="brand-kicker">LOS SANTOS / EVENT NAPTÁR</p>
+                        <p class="brand-name">REVERSE ROLEPLAY</p>
+                    </div>
+                </div>
+                <div class="masthead-side">
+                    <span class="live-dot"></span>
+                    <span id="headerStatus">ESEMÉNYNAPTÁR</span>
+                    <button id="backButton" class="back-button" type="button" hidden>← ESEMÉNYEK</button>
+                    <button id="editorToggle" class="editor-toggle" type="button" aria-label="Események feloldása" aria-pressed="false" title="Események feloldása" hidden>
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="7.5" cy="15.5" r="4.25"></circle>
+                            <path d="M10.5 12.5 20 3l2 2-2 2 1.5 1.5-2.25 2.25L17.75 9.5l-4.25 4.25"></path>
+                        </svg>
+                    </button>
+                    <button id="closeButton" class="close-button" type="button" aria-label="Naptár bezárása">×</button>
+                </div>
+            </header>
+
+            <section id="eventPicker" class="event-picker" aria-labelledby="eventPickerTitle">
+                <div class="event-picker-heading">
+                    <div>
+                        <p class="event-kicker">LOS SANTOS / ÉVES PROGRAM</p>
+                        <h2 id="eventPickerTitle">ESEMÉNYNAPTÁR</h2>
+                        <p>A naptárak a megadott ünnepi időszakban nyílnak meg.</p>
+                    </div>
+                    <span class="event-picker-command"><kbd>F7</kbd> / <kbd>/calendar</kbd></span>
+                </div>
+
+                <div class="event-grid" aria-label="Szezonális események">
+                    <button class="event-card event-card--christmas is-current" type="button" data-event="christmas" aria-label="Karácsony, nyitva">
+                        <span class="event-card-top"><span>DECEMBER 01–24</span><span class="event-open-mark" aria-hidden="true">✦</span></span>
+                        <strong>Karácsony</strong>
+                        <span class="event-card-description">Adventi jutalomnaptár</span>
+                        <span class="event-card-state">NYITVA <span aria-hidden="true">↗</span></span>
+                    </button>
+                    <button class="event-card event-card--newyear" data-event="newyear" type="button" disabled aria-label="Újév, lezárva">
+                        <span class="event-card-top"><span>JANUÁR 01</span><span class="event-lock" aria-hidden="true"></span></span>
+                        <strong>Újév</strong>
+                        <span class="event-card-description">Évnyitó esemény</span>
+                        <span class="event-card-state">ZÁRVA</span>
+                    </button>
+                    <button class="event-card event-card--valentine" data-event="valentine" type="button" disabled aria-label="Valentin-nap, lezárva">
+                        <span class="event-card-top"><span>FEBRUÁR 14</span><span class="event-lock" aria-hidden="true"></span></span>
+                        <strong>Valentin-nap</strong>
+                        <span class="event-card-description">A szeretet ünnepe</span>
+                        <span class="event-card-state">ZÁRVA</span>
+                    </button>
+
+                    <button class="event-card event-card--easter" data-event="easter" type="button" disabled aria-label="Húsvét, lezárva">
+                        <span class="event-card-top"><span>MÁRCIUS / ÁPRILIS</span><span class="event-lock" aria-hidden="true"></span></span>
+                        <strong>Húsvét</strong>
+                        <span class="event-card-description">Tavaszi ünnepi naptár</span>
+                        <span class="event-card-state">ZÁRVA</span>
+                    </button>
+                    <button class="event-card event-card--summer" data-event="summer" type="button" disabled aria-label="Nyári fesztivál, lezárva">
+                        <span class="event-card-top"><span>JÚLIUS 04</span><span class="event-lock" aria-hidden="true"></span></span>
+                        <strong>Nyári fesztivál</strong>
+                        <span class="event-card-description">Nyár és függetlenség napja</span>
+                        <span class="event-card-state">ZÁRVA</span>
+                    </button>
+                    <button class="event-card event-card--halloween" data-event="halloween" type="button" disabled aria-label="Halloween, lezárva">
+                        <span class="event-card-top"><span>OKTÓBER 31</span><span class="event-lock" aria-hidden="true"></span></span>
+                        <strong>Halloween</strong>
+                        <span class="event-card-description">Éjszakai jelmezes esemény</span>
+                        <span class="event-card-state">ZÁRVA</span>
+                    </button>
+                </div>
+
+                <footer class="event-picker-footer">
+                    <span>LOS SANTOS RP</span>
+                    <span>SZEZONÁLIS NAPTÁRAK</span>
+                </footer>
+            </section>
+
+            <div class="signal-row">
+                <span id="seasonStatus" class="status-chip">NAPI DROP / ELLENORZES</span>
+                <span class="signal-copy">A JUTALMAKAT A SZERVER ELLENŐRZI</span>
+                <span class="key-hint"><kbd>F7</kbd> / <kbd>/calendar</kbd></span>
+            </div>
+
+            <div id="adventView" class="advent-view" hidden>
+                <div class="hero-copy">
+                    <div class="section-tag"><span id="eventKicker">REVERSE ROLEPLAY</span><b id="eventTag">HOLIDAY SEASON</b></div>
+                    <h1><span id="mainTitle">ADVENT</span> <em id="mainTitleAccent">LOS SANTOSBAN</em></h1>
+                    <p id="heroSubtitle" class="hero-subtitle">Huszonnégy nap. Huszonnégy drop. Nyisd ki a napi ajtót, és vedd át a jutalmad.</p>
+                </div>
+                <aside class="progress-card" aria-label="Haladás">
+                    <div class="progress-top">
+                        <span class="progress-label">CLAIMED</span>
+                        <span class="progress-number"><strong id="progressCount">00</strong><small id="progressTotal"> / 24</small></span>
+                    </div>
+                    <div class="progress-track"><span id="progressFill"></span></div>
+                    <div class="progress-bottom">
+                        <span id="eventYear">2026</span>
+                        <span id="eventDay">DEC 01 — 24</span>
+                    </div>
+                </aside>
+            </div>
+
+            <section id="doorGrid" class="door-grid" aria-label="Ünnepi naptár ajtói"></section>
+
+            <footer class="footer">
+                <span id="footerEvent">LOS SANTOS <i aria-hidden="true"></i> TÉLI NAPTÁR</span>
+                <span><b id="footerYear">2026</b> <i aria-hidden="true"></i> <span id="footerRange">DEC 01 — 24</span></span>
+            </footer>
+            <div class="snowfall" aria-hidden="true"></div>
+        </main>
+
+        <div id="modal" class="modal" aria-hidden="true">
+            <div class="modal-backdrop" data-close="true"></div>
+            <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+                <button id="modalClose" class="modal-close" type="button" aria-label="Ablak bezarasa">×</button>
+                <span id="modalTag" class="modal-tag">DAILY DROP</span>
+                <div id="modalDay" class="modal-day">01</div>
+                <h2 id="modalTitle">A NAPI AJTÓ</h2>
+                <p id="modalDescription" class="modal-description"></p>
+                <div class="reward-ticket">
+                    <span id="rewardType" class="reward-type">JUTALOM</span>
+                    <strong id="rewardAmount">—</strong>
+                    <span id="rewardLabel" class="reward-label"></span>
+                </div>
+                <button id="claimButton" class="claim-button" type="button">JUTALOM ÁTVÉTELE <span>↗</span></button>
+                <p class="modal-footnote">A jutalmat a szerver írja jóvá a karakterednek.</p>
+            </section>
+        </div>
+
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+    <script src="app.js?v=13"></script>
+</body>
+</html>
